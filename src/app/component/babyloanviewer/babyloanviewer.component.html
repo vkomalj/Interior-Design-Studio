@@ -1,0 +1,216 @@
+
+
+<canvas
+  #renderCanvas
+  style="height: 100%; width: 100%; touch-action: none"
+  id="renderCanvas"
+></canvas>
+
+<div
+  style="
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(20, 20, 20, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 12px;
+    color: white;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    max-width: 300px;
+  "
+>
+  <h3 style="margin: 0 0 16px 0; color: #ffeb3b; font-size: 18px; letter-spacing: 0.5px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px;">
+    🏠 Interior Design Studio
+  </h3>
+  <div style="font-size: 13px; line-height: 1.8; color: #e0e0e0;">
+    <p style="margin: 5px 0; color: #fff; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 1px;">
+      Keyboard Shortcuts
+    </p>
+    <ul style="margin: 8px 0 16px 0; padding-left: 20px; list-style-type: none; padding-left: 0;">
+      <li style="margin-bottom: 4px;"><kbd style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); font-family: monospace; color: #ffeb3b; margin-right: 8px;">1</kbd> Sofa View</li>
+      <li style="margin-bottom: 4px;"><kbd style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); font-family: monospace; color: #ffeb3b; margin-right: 8px;">2</kbd> Table View</li>
+      <li style="margin-bottom: 4px;"><kbd style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); font-family: monospace; color: #ffeb3b; margin-right: 8px;">3</kbd> Lamp View</li>
+      <li style="margin-bottom: 4px;"><kbd style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); font-family: monospace; color: #ffeb3b; margin-right: 8px;">4</kbd> Artwork View</li>
+      <li style="margin-bottom: 4px;"><kbd style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); font-family: monospace; color: #ffeb3b; margin-right: 8px;">5</kbd> Desk View</li>
+      <li style="margin-bottom: 4px;"><kbd style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); font-family: monospace; color: #ffeb3b; margin-right: 8px;">6</kbd> Default View</li>
+      <li style="margin-bottom: 4px;"><kbd style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); font-family: monospace; color: #ffeb3b; margin-right: 8px;">R</kbd> Reset</li>
+    </ul>
+    
+    <p style="margin: 5px 0; color: #fff; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 1px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px;">
+      Mouse Controls
+    </p>
+    <ul style="margin: 8px 0 0 0; padding-left: 16px; color: #e0e0e0;">
+      <li style="margin-bottom: 4px;">Drag to rotate</li>
+      <li style="margin-bottom: 4px;">Scroll to zoom</li>
+      <li style="margin-bottom: 4px;">Click on furniture</li>
+    </ul>
+  </div>
+</div>
+
+<div
+  style="
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(20, 20, 20, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    padding: 16px 20px;
+    border-radius: 12px;
+    min-width: 200px;
+  "
+>
+  <label
+    style="
+      color: #ffeb3b;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      display: block;
+      margin-bottom: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    "
+    >🎨 Wall Texture</label
+  >
+  <div style="position: relative;">
+    <select
+      #textureSelect
+      (change)="changeTexture($event)"
+      style="
+        width: 100%;
+        padding: 10px 35px 10px 15px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(0, 0, 0, 0.5);
+        color: white;
+        cursor: pointer;
+        font-size: 14px;
+        font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        outline: none;
+        transition: all 0.3s ease;
+      "
+      onmouseover="this.style.borderColor='rgba(255,235,59,0.5)'; this.style.background='rgba(0,0,0,0.7)';"
+      onmouseout="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.background='rgba(0,0,0,0.5)';"
+      onfocus="this.style.borderColor='#ffeb3b'; this.style.boxShadow='0 0 0 2px rgba(255,235,59,0.2)';"
+      onblur="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.boxShadow='none';"
+    >
+      <option value="" style="background: #333; color: white;">-- Select Texture --</option>
+      <option value="1" style="background: #333; color: white;">Floor Tiles</option>
+      <option value="2" style="background: #333; color: white;">Albedo Wall</option>
+      <option value="3" style="background: #333; color: white;">Wooden Crate</option>
+      <option value="4" style="background: #333; color: white;">Grass Surface</option>
+    </select>
+    <!-- Custom Arrow -->
+    <div style="
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: #ffeb3b;
+      font-size: 12px;
+    ">▼</div>
+  </div>
+</div>
+
+<!-- Position Control Panel -->
+<div
+  *ngIf="selectedFurnitureKey"
+  style="
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(20, 20, 20, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 235, 59, 0.4);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3), 0 0 15px rgba(255, 235, 59, 0.1);
+    padding: 20px;
+    border-radius: 12px;
+    color: white;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    min-width: 250px;
+  "
+>
+  <h4 style="margin: 0 0 16px 0; color: #ffeb3b; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; display: flex; align-items: center;">
+    <span style="margin-right: 8px; font-size: 16px;">📍</span> {{ selectedFurnitureKey }}
+  </h4>
+
+  <div style="margin-bottom: 12px">
+    <label style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; color: #e0e0e0; font-weight: 500;">
+      <span>X Position</span>
+      <span style="color: #ffeb3b; font-family: monospace;">{{ currentPosition.x | number: "1.1-1" }}</span>
+    </label>
+    <input
+      type="range"
+      min="-6"
+      max="6"
+      step="0.1"
+      [value]="currentPosition.x"
+      (input)="updateFurniturePosition('x', $event)"
+      style="width: 100%; cursor: pointer; accent-color: #ffeb3b;"
+    />
+  </div>
+
+  <div style="margin-bottom: 12px">
+    <label style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; color: #e0e0e0; font-weight: 500;">
+      <span>Y Position</span>
+      <span style="color: #ffeb3b; font-family: monospace;">{{ currentPosition.y | number: "1.1-1" }}</span>
+    </label>
+    <input
+      type="range"
+      min="0"
+      max="4"
+      step="0.1"
+      [value]="currentPosition.y"
+      (input)="updateFurniturePosition('y', $event)"
+      style="width: 100%; cursor: pointer; accent-color: #ffeb3b;"
+    />
+  </div>
+
+  <div style="margin-bottom: 16px">
+    <label style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; color: #e0e0e0; font-weight: 500;">
+      <span>Z Position</span>
+      <span style="color: #ffeb3b; font-family: monospace;">{{ currentPosition.z | number: "1.1-1" }}</span>
+    </label>
+    <input
+      type="range"
+      min="-6"
+      max="6"
+      step="0.1"
+      [value]="currentPosition.z"
+      (input)="updateFurniturePosition('z', $event)"
+      style="width: 100%; cursor: pointer; accent-color: #ffeb3b;"
+    />
+  </div>
+
+  <button
+    (click)="resetPositions()"
+    style="
+      width: 100%;
+      padding: 10px;
+      background: rgba(255, 107, 107, 0.1);
+      color: #ff6b6b;
+      border: 1px solid rgba(255, 107, 107, 0.3);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.2s ease;
+    "
+    onmouseover="this.style.background='rgba(255, 107, 107, 0.2)'; this.style.borderColor='rgba(255, 107, 107, 0.5)';"
+    onmouseout="this.style.background='rgba(255, 107, 107, 0.1)'; this.style.borderColor='rgba(255, 107, 107, 0.3)';"
+  >
+    Reset Position
+  </button>
+</div>
